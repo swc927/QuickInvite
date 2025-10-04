@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuickInvite by SWC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <header class="app-header">
+    <h1><span class="glow">QuickInvite</span> by SWC</h1>
+    <p class="tagline">Create calendar invites in seconds with a glowing, friendly interface</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Event details</h2>
+      <div class="form-row">
+        <label for="title">Title</label>
+        <input id="title" placeholder="Campaign launch standup" />
+      </div>
+
+      <div class="form-row two">
+        <div>
+          <label for="startDate">Start date</label>
+          <input id="startDate" type="date" />
+        </div>
+        <div>
+          <label for="startTime">Start time</label>
+          <input id="startTime" type="time" />
+        </div>
+      </div>
+
+      <div class="form-row two">
+        <div>
+          <label for="endDate">End date</label>
+          <input id="endDate" type="date" />
+        </div>
+        <div>
+          <label for="endTime">End time</label>
+          <input id="endTime" type="time" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="checkbox">
+          <input id="allDay" type="checkbox" />
+          All day event
+        </label>
+      </div>
+
+      <div class="form-row">
+        <label for="location">Location</label>
+        <input id="location" placeholder="Zoom or room name" />
+      </div>
+
+      <div class="form-row">
+        <label for="description">Description</label>
+        <textarea id="description" rows="5" placeholder="Agenda, context, or dial in"></textarea>
+      </div>
+
+      <div class="form-row">
+        <label for="attendees">Attendees</label>
+        <input id="attendees" placeholder="email1@example.com, email2@example.com" />
+        <small class="hint">Optional. Comma separated emails for reference only</small>
+      </div>
+
+      <div class="actions">
+        <button id="btnGenerate" class="btn primary">Generate ICS</button>
+        <button id="btnCopy" class="btn">Copy ICS</button>
+        <button id="btnGCal" class="btn subtle">Open Google Calendar</button>
+        <button id="btnSave" class="btn ghost">Save template</button>
+      </div>
+      <p class="timezone">Your timezone: <span id="tz"></span></p>
+    </section>
+
+    <section class="card">
+      <h2>Preview</h2>
+      <div class="preview">
+        <pre id="icsPreview" class="code"></pre>
+      </div>
+      <div class="templates">
+        <h3>Templates</h3>
+        <div id="templateList" class="template-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with care. No tracking and runs entirely in your browser.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
