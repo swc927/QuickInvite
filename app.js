@@ -344,3 +344,18 @@
   renderTemplates();
   updatePreview();
 })();
+// Set 30 min
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    if (field('allDay').checked) field('allDay').click();
+    const end = new Date(field('startDate').value + 'T' + field('startTime').value);
+    if (!Number.isFinite(+end)) return field('startDate').focus();
+    end.setTime(end.getTime() + 1800000);
+    const stamp = new Date(+end - end.getTimezoneOffset() * 60000).toISOString();
+    field('endDate').value = stamp.slice(0,10);
+    field('endTime').value = stamp.slice(11,16);
+    field('endTime').dispatchEvent(new Event('input', {bubbles:true}));
+  });
+})();

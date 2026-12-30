@@ -22,3 +22,7 @@ You can host this on any static hosting. GitHub Pages works great:
 2. Commit these files
 3. Settings  Pages  Branch  Select `main` and save
 4. Your site will be live in a minute
+
+## Tool update
+
+Set a 30-minute meeting end time and roll the date over at midnight.
